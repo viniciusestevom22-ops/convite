@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convite</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <div class="system-status">Chegou uma mensagem pra você.</div>
+
+        <!-- TELA 1: convite -->
+        <div id="screenInvite" class="screen">
+            <section class="welcome">
+                <h1>Olá, Isadora.</h1>
+                <h2>Uma solicitação importante foi encontrada </h2>
+                <p class="welcome-text">
+                    Depois de muita análise e alguns bugs no caminho, o desenvolvedor
+                    chegou a uma conclusão: seria muito legal te conhecer melhor fora da tela.
+                </p>
+            </section>
+
+            <section class="info-box">
+                <p><strong>Evento:</strong> sair comigo 😄</p>
+                <p><strong>Data:</strong> a combinar</p>
+                <p><strong>Local:</strong> a combinar</p>
+                <p><strong>Status:</strong> aguardando a sua resposta</p>
+            </section>
+
+            <h3>Você aceita dar uma volta comigo? </h3>
+
+            <div class="buttons">
+                <button id="acceptButton" type="button">Aceitar</button>
+                <button id="thinkButton" type="button">Vou pensar</button>
+            </div>
+
+            <div id="response" aria-live="polite"></div>
+        </div>
+
+        <!-- TELA 2: escolhas -->
+        <div id="screenPlan" class="screen" hidden>
+            <p class="kicker">Convite aceito! 🎉</p>
+            <h2 tabindex="-1">Agora é com você</h2>
+            <p class="welcome-text intro-plano">
+                Escolha como vai ser o nosso role. Pode deixar o desenvolvedor nervoso à vontade.
+            </p>
+
+            <form id="planForm">
+                <div class="linha">
+                    <div class="campo">
+                        <label for="dia">Qual dia?</label>
+                        <input type="date" id="dia" name="dia" required>
+                    </div>
+                    <div class="campo">
+                        <label for="horario">Que horas?</label>
+                        <input type="time" id="horario" name="horario" required>
+                    </div>
+                </div>
+
+                <fieldset class="campo">
+                    <legend>O que vamos comer?</legend>
+                    <div class="chips">
+                        <label class="chip"><input type="radio" name="comida" value="Pizza" required><span>🍕 Pizza</span></label>
+                        <label class="chip"><input type="radio" name="comida" value="Hambúrguer"><span>🍔 Hambúrguer</span></label>
+                        <label class="chip"><input type="radio" name="comida" value="Japonês"><span>🍣 Japonês</span></label>
+                        <label class="chip"><input type="radio" name="comida" value="Massa"><span>🍝 Massa</span></label>
+                        <label class="chip"><input type="radio" name="comida" value="Açaí ou sorvete"><span>🍨 Açaí ou sorvete</span></label>
+                        <label class="chip"><input type="radio" name="comida" value="Café e doces"><span>☕ Café e doces</span></label>
+                        <label class="chip"><input type="radio" name="comida" value="Surpresa"><span>🎲 Surpresa</span></label>
+                    </div>
+                </fieldset>
+
+                <fieldset class="campo">
+                    <legend>Qual programa?</legend>
+                    <div class="chips">
+                        <label class="chip"><input type="radio" name="programa" value="Restaurante" required><span>🍽️ Restaurante</span></label>
+                        <label class="chip"><input type="radio" name="programa" value="Cinema"><span>🎬 Cinema</span></label>
+                        <label class="chip"><input type="radio" name="programa" value="Passeio ao ar livre"><span>🌳 Passeio ao ar livre</span></label>
+                        <label class="chip"><input type="radio" name="programa" value="Cafeteria"><span>☕ Cafeteria</span></label>
+                        <label class="chip"><input type="radio" name="programa" value="Barzinho"><span>🍻 Barzinho</span></label>
+                        <label class="chip"><input type="radio" name="programa" value="Surpresa"><span>🎲 Surpresa</span></label>
+                    </div>
+                </fieldset>
+
+                <div class="campo">
+                    <label for="lugar">Tem algum lugar em mente? (opcional)</label>
+                    <input type="text" id="lugar" name="lugar" maxlength="80" placeholder="Nome do lugar ou bairro">
+                </div>
+
+                <div class="campo">
+                    <label for="obs">Quer me avisar de algo? (opcional)</label>
+                    <textarea id="obs" name="obs" maxlength="200" placeholder="Alguma restrição, pedido ou recado"></textarea>
+                </div>
+
+                <button type="submit" class="primary-button">Enviar escolhas</button>
+            </form>
+
+            <div id="summary" hidden>
+                <p class="kicker">Escolhas feitas! 🎉</p>
+                <div class="info-box" id="summaryList"></div>
+                <p class="welcome-text" id="summaryNote"></p>
+                <div id="summaryAction"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
