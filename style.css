@@ -151,6 +151,12 @@ h3 {
     outline-offset: 3px;
 }
 
+.primary-button:disabled {
+    opacity: 0.6;
+    cursor: default;
+    transform: none;
+}
+
 /* Botão "Vou pensar" nervoso e fugitivo */
 .nervoso {
     animation: tremer 0.35s infinite;

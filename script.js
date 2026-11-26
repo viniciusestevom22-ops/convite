@@ -1,5 +1,12 @@
-// Troque pelo seu número com DDI e DDD, só dígitos. Ex: "5547999999999"
+// 1) E-mail automático: crie a chave grátis em web3forms.com e cole aqui.
+const ACCESS_KEY = "d0e42420-92a9-4ebe-bf15-e56f9f39c1bf";
+
+// 2) WhatsApp (opcional, só aparece se o e-mail falhar): número com DDI e DDD, só dígitos.
+//    Ex: "5547999999999"
 const WHATSAPP_NUMERO = "55SEUNUMERO";
+
+const emailConfigurado = !ACCESS_KEY.includes("SUA_CHAVE");
+const numeroConfigurado = !WHATSAPP_NUMERO.includes("SEUNUMERO");
 
 const telaConvite = document.getElementById("screenInvite");
 const telaPlano = document.getElementById("screenPlan");
@@ -134,7 +141,46 @@ function formatarData(valor) {
     return semana + ", " + String(dia).padStart(2, "0") + "/" + String(mes).padStart(2, "0") + "/" + ano;
 }
 
-function mostrarResumo(itens) {
+// Manda as escolhas para o seu e-mail pelo Web3Forms. Devolve true se deu certo.
+async function enviarPorEmail(itens) {
+    const mensagem = itens.map(([rotulo, valor]) => rotulo + ": " + valor).join("\n");
+
+    try {
+        const resposta = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                Accept: "application/json"
+            },
+            body: JSON.stringify({
+                access_key: ACCESS_KEY,
+                subject: "Ela aceitou o convite! 🎉",
+                from_name: "Site do convite",
+                message: mensagem
+            })
+        });
+        const dados = await resposta.json();
+        return dados.success === true;
+    } catch (erro) {
+        return false;
+    }
+}
+
+function criarLinkWhatsapp(itens) {
+    const texto =
+        "Aceitei o convite! 😄\n\n" +
+        itens.map(([rotulo, valor]) => "• " + rotulo + ": " + valor).join("\n");
+
+    const link = document.createElement("a");
+    link.className = "whatsapp-link";
+    link.href = "https://wa.me/" + WHATSAPP_NUMERO + "?text=" + encodeURIComponent(texto);
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "Enviar pelo WhatsApp";
+    return link;
+}
+
+function mostrarResumo(itens, enviado) {
     form.hidden = true;
     telaPlano.querySelector(".intro-plano").hidden = true;
     telaPlano.querySelector("h2").textContent = "Tudo certo!";
@@ -149,23 +195,21 @@ function mostrarResumo(itens) {
         resumoLista.appendChild(linha);
     });
 
-    const numeroConfigurado = !WHATSAPP_NUMERO.includes("SEUNUMERO");
+    resumoAcao.textContent = "";
 
-    if (numeroConfigurado) {
+    if (enviado) {
+        resumoNota.textContent = "Pronto! O desenvolvedor já recebeu as suas escolhas. 🎉";
+    } else if (emailConfigurado) {
+        // O envio por e-mail falhou: plano B
+        if (numeroConfigurado) {
+            resumoNota.textContent = "Não consegui enviar automaticamente. Toque no botão abaixo para mandar pelo WhatsApp.";
+            resumoAcao.appendChild(criarLinkWhatsapp(itens));
+        } else {
+            resumoNota.textContent = "Não consegui enviar agora. Tire um print desta tela e mande pro desenvolvedor! 😅";
+        }
+    } else if (numeroConfigurado) {
         resumoNota.textContent = "Falta só um passo: mandar as suas escolhas pro desenvolvedor.";
-
-        const texto =
-            "Aceitei o convite! 😄\n\n" +
-            itens.map(([rotulo, valor]) => "• " + rotulo + ": " + valor).join("\n");
-
-        const link = document.createElement("a");
-        link.className = "whatsapp-link";
-        link.href = "https://wa.me/" + WHATSAPP_NUMERO + "?text=" + encodeURIComponent(texto);
-        link.target = "_blank";
-        link.rel = "noopener";
-        link.textContent = "Enviar pelo WhatsApp";
-        resumoAcao.textContent = "";
-        resumoAcao.appendChild(link);
+        resumoAcao.appendChild(criarLinkWhatsapp(itens));
     } else {
         resumoNota.textContent = "Escolhas registradas! O desenvolvedor vai entrar em contato.";
     }
@@ -214,7 +258,7 @@ window.addEventListener("resize", () => {
     }
 });
 
-form.addEventListener("submit", (evento) => {
+form.addEventListener("submit", async (evento) => {
     evento.preventDefault();
 
     const dados = new FormData(form);
@@ -231,5 +275,14 @@ form.addEventListener("submit", (evento) => {
     const obs = dados.get("obs").trim();
     if (obs) itens.push(["Recado", obs]);
 
-    mostrarResumo(itens);
+    let enviado = false;
+
+    if (emailConfigurado) {
+        const botao = form.querySelector(".primary-button");
+        botao.disabled = true;
+        botao.textContent = "Enviando...";
+        enviado = await enviarPorEmail(itens);
+    }
+
+    mostrarResumo(itens, enviado);
 });
