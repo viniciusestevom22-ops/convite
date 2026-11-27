@@ -1,3 +1,15 @@
+/* ===== CORES: para mudar o visual do site, mexa só aqui ===== */
+:root {
+    --principal: #a94f6b;        /* botões, títulos e destaques */
+    --texto: #3a3238;            /* texto principal */
+    --texto-suave: #6f646b;      /* textos secundários */
+    --borda: #eee3e6;            /* bordas do cartão */
+    --borda-campo: #e3d6db;      /* bordas dos campos e opções */
+    --fundo-suave: #fbf6f7;      /* caixa de informações */
+    --secundario: #efebf3;       /* botão "Vou pensar" */
+    --secundario-texto: #5b5470; /* texto do botão "Vou pensar" */
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -9,8 +21,8 @@
 }
 
 body {
-    background: linear-gradient(135deg, #fff0f5 0%, #ffe9dc 50%, #efe9ff 100%);
-    color: #3d2c3a;
+    background: linear-gradient(135deg, #fbf5f3 0%, #f6eef1 100%);
+    color: var(--texto);
     font-family: Arial, sans-serif;
     min-height: 100vh;
     min-height: 100dvh;
@@ -24,10 +36,11 @@ body {
     width: 100%;
     max-width: 650px;
     background: #ffffff;
-    border: 1px solid #f6d6e2;
+    border: 1px solid var(--borda);
     border-radius: 20px;
+    position: relative;
     padding: 35px;
-    box-shadow: 0 12px 40px #d6336c26;
+    box-shadow: 0 10px 30px #3c28321a;
 }
 
 .screen {
@@ -40,13 +53,13 @@ body {
 }
 
 .system-status {
-    color: #6b5b68;
+    color: var(--texto-suave);
     font-size: 13px;
     margin-bottom: 30px;
 }
 
 .kicker {
-    color: #d6336c;
+    color: var(--principal);
     font-weight: bold;
     margin-bottom: 14px;
 }
@@ -57,7 +70,7 @@ h1 {
 }
 
 h2 {
-    color: #d6336c;
+    color: var(--principal);
     font-size: 21px;
     margin-bottom: 18px;
 }
@@ -67,7 +80,7 @@ h2:focus {
 }
 
 .welcome-text {
-    color: #6b5b68;
+    color: var(--texto-suave);
     line-height: 1.6;
 }
 
@@ -76,22 +89,22 @@ h2:focus {
 }
 
 .info-box {
-    background: #fff6f9;
-    border: 1px solid #f6d6e2;
+    background: var(--fundo-suave);
+    border: 1px solid var(--borda);
     border-radius: 12px;
     padding: 20px;
     margin: 25px 0;
 }
 
 .info-box p {
-    color: #3d2c3a;
+    color: var(--texto);
     font-size: 15px;
     line-height: 1.5;
     margin: 8px 0;
 }
 
 .info-box strong {
-    color: #c2255c;
+    color: var(--principal);
 }
 
 h3 {
@@ -120,13 +133,13 @@ h3 {
 
 #acceptButton,
 .primary-button {
-    background: #d6336c;
+    background: var(--principal);
     color: #ffffff;
 }
 
 #thinkButton {
-    background: #ece6ff;
-    color: #5340a8;
+    background: var(--secundario);
+    color: var(--secundario-texto);
 }
 
 .primary-button {
@@ -137,7 +150,7 @@ h3 {
 .buttons button:hover,
 .primary-button:hover {
     transform: translateY(-3px);
-    filter: brightness(1.08);
+    filter: brightness(1.06);
 }
 
 .buttons button:active,
@@ -147,7 +160,7 @@ h3 {
 
 .buttons button:focus-visible,
 .primary-button:focus-visible {
-    outline: 2px solid #d6336c;
+    outline: 2px solid var(--principal);
     outline-offset: 3px;
 }
 
@@ -155,6 +168,35 @@ h3 {
     opacity: 0.6;
     cursor: default;
     transform: none;
+}
+
+/* Botão "Não": pequeno, no canto do cartão */
+#screenInvite {
+    padding-bottom: 28px;
+}
+
+#noButton {
+    position: absolute;
+    right: 16px;
+    bottom: 14px;
+    padding: 6px 12px;
+    background: transparent;
+    color: var(--texto-suave);
+    border: 1px solid var(--borda-campo);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#noButton:hover {
+    background: var(--fundo-suave);
+}
+
+#noButton:focus-visible {
+    outline: 2px solid var(--principal);
+    outline-offset: 2px;
 }
 
 /* Botão "Vou pensar" nervoso e fugitivo */
@@ -172,7 +214,7 @@ h3 {
     position: fixed;
     margin: 0;
     z-index: 10;
-    box-shadow: 0 8px 20px #5340a833;
+    box-shadow: 0 8px 20px #3c28322e;
     transition: left 0.3s ease, top 0.3s ease, font-size 0.2s, padding 0.2s;
 }
 
@@ -183,13 +225,13 @@ h3 {
 
 @keyframes batida {
     0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.06); }
+    50% { transform: scale(1.05); }
 }
 
 #response {
     margin-top: 20px;
     min-height: 48px;
-    color: #c2255c;
+    color: var(--principal);
     font-size: 15px;
     font-weight: bold;
     line-height: 1.5;
@@ -206,7 +248,7 @@ h3 {
 .campo legend {
     display: block;
     padding: 0;
-    color: #6b5b68;
+    color: var(--texto-suave);
     font-size: 14px;
     margin-bottom: 10px;
 }
@@ -229,9 +271,9 @@ h3 {
     width: 100%;
     padding: 12px;
     background: #ffffff;
-    border: 1px solid #ecc9d6;
+    border: 1px solid var(--borda-campo);
     border-radius: 10px;
-    color: #3d2c3a;
+    color: var(--texto);
     font-family: inherit;
     font-size: 15px;
     color-scheme: light;
@@ -244,13 +286,13 @@ h3 {
 
 .campo input:focus-visible,
 .campo textarea:focus-visible {
-    outline: 2px solid #d6336c;
+    outline: 2px solid var(--principal);
     outline-offset: 2px;
-    border-color: #d6336c;
+    border-color: var(--principal);
 }
 
 .campo ::placeholder {
-    color: #8f7f8b;
+    color: #8a7f86;
 }
 
 /* Opções em formato de "chips" */
@@ -278,25 +320,25 @@ h3 {
     display: inline-block;
     padding: 10px 14px;
     background: #ffffff;
-    border: 1px solid #ecc9d6;
+    border: 1px solid var(--borda-campo);
     border-radius: 999px;
     font-size: 14px;
     transition: 0.2s;
 }
 
 .chip:hover span {
-    border-color: #d6336c;
+    border-color: var(--principal);
 }
 
 .chip input:checked + span {
-    background: #d6336c;
+    background: var(--principal);
     color: #ffffff;
-    border-color: #d6336c;
+    border-color: var(--principal);
     font-weight: bold;
 }
 
 .chip input:focus-visible + span {
-    outline: 2px solid #d6336c;
+    outline: 2px solid var(--principal);
     outline-offset: 2px;
 }
 
@@ -308,7 +350,7 @@ h3 {
 .whatsapp-link {
     display: inline-block;
     padding: 14px 20px;
-    background: #d6336c;
+    background: var(--principal);
     color: #ffffff;
     font-family: Arial, sans-serif;
     font-weight: bold;
@@ -319,11 +361,11 @@ h3 {
 
 .whatsapp-link:hover {
     transform: translateY(-3px);
-    filter: brightness(1.08);
+    filter: brightness(1.06);
 }
 
 .whatsapp-link:focus-visible {
-    outline: 2px solid #d6336c;
+    outline: 2px solid var(--principal);
     outline-offset: 3px;
 }
 

@@ -1,5 +1,5 @@
 // 1) E-mail automático: crie a chave grátis em web3forms.com e cole aqui.
-const ACCESS_KEY = "d0e42420-92a9-4ebe-bf15-e56f9f39c1bf";
+const ACCESS_KEY = "SUA_CHAVE_AQUI";
 
 // 2) WhatsApp (opcional, só aparece se o e-mail falhar): número com DDI e DDD, só dígitos.
 //    Ex: "5547999999999"
@@ -12,6 +12,7 @@ const telaConvite = document.getElementById("screenInvite");
 const telaPlano = document.getElementById("screenPlan");
 const acceptButton = document.getElementById("acceptButton");
 const thinkButton = document.getElementById("thinkButton");
+const naoButton = document.getElementById("noButton");
 const response = document.getElementById("response");
 const form = document.getElementById("planForm");
 const diaInput = document.getElementById("dia");
@@ -41,7 +42,17 @@ const mensagemFinal = "O 'Vou pensar' foi removido por excesso de enrolação. S
 
 const LIMITE_FUGAS = mensagensFuga.length + 1;
 
+// Botão "Não" (pequeno, no canto): cada clique mostra uma mensagem, até ele sumir
+const mensagensNao = [
+    "Tem certeza? 🥺",
+    "Hmm... o servidor não reconheceu esse botão. Tenta o rosa. 😅",
+    "Esse botão é só enfeite, de verdade. 😌",
+    "Última chance: pensa com carinho... 💭"
+];
+const mensagemNaoFinal = "Ok, ok... removi o 'Não' também. Só sobrou o 'Aceitar'. 😄";
+
 let cliques = 0;
+let naos = 0;
 let fugas = 0;
 let fugindo = false;
 let aceito = false;
@@ -61,9 +72,10 @@ function escrever(texto) {
 
 // O botão "Aceitar" vai crescendo a cada clique em "Vou pensar"
 function crescerAceitar() {
-    acceptButton.style.fontSize = 15 + cliques * 2 + "px";
-    acceptButton.style.padding = 14 + cliques * 3 + "px";
-    acceptButton.style.flexGrow = 1 + cliques * 0.6;
+    const nivel = Math.min(cliques + naos, 6);
+    acceptButton.style.fontSize = 15 + nivel * 2 + "px";
+    acceptButton.style.padding = 14 + nivel * 3 + "px";
+    acceptButton.style.flexGrow = 1 + nivel * 0.6;
 }
 
 // Joga o botão para um ponto aleatório da tela, longe do "Aceitar"
@@ -223,10 +235,27 @@ acceptButton.addEventListener("click", () => {
     aceito = true;
 
     thinkButton.hidden = true;
+    naoButton.hidden = true;
     acceptButton.classList.remove("destaque");
 
     escrever("Convite aceito! 🎉 Vamos planejar o encontro...");
     setTimeout(mostrarTelaPlano, 1500);
+});
+
+// Botão "Não": mensagens engraçadas e, no fim, ele some
+naoButton.addEventListener("click", () => {
+    if (aceito) return;
+
+    if (naos >= mensagensNao.length) {
+        naoButton.hidden = true;
+        escrever(mensagemNaoFinal);
+        acceptButton.classList.add("destaque");
+        return;
+    }
+
+    escrever(mensagensNao[naos]);
+    naos++;
+    crescerAceitar();
 });
 
 // Mouse ou dedo chegando perto do botão: se ele já está nervoso, ele foge
