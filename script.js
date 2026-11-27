@@ -1,5 +1,5 @@
 // 1) E-mail automático: crie a chave grátis em web3forms.com e cole aqui.
-const ACCESS_KEY = "SUA_CHAVE_AQUI";
+const ACCESS_KEY = "d0e42420-92a9-4ebe-bf15-e56f9f39c1bf";
 
 // 2) WhatsApp (opcional, só aparece se o e-mail falhar): número com DDI e DDD, só dígitos.
 //    Ex: "5547999999999"
